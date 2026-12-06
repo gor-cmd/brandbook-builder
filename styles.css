@@ -1,0 +1,258 @@
+:root {
+    /* Переменные по умолчанию */
+    --brand-primary: #D9534F;
+    --brand-secondary: #F9F9F9;
+    --brand-text: #333333;
+    --brand-font: 'Montserrat', sans-serif;
+    
+    --bg-color: #f0f2f5;
+    --panel-bg: #ffffff;
+    --border-radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Интерфейс редактора (скрыт при печати) --- */
+header {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    flex-grow: 1;
+}
+
+.controls {
+    background: var(--panel-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.control-group { margin-bottom: 20px; }
+.control-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+}
+
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--brand-primary);
+    outline: none;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="color"] {
+    width: 50px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    background: none;
+}
+
+.btn-print {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: opacity 0.3s;
+}
+.btn-print:hover { opacity: 0.9; }
+
+/* --- Область предпросмотра --- */
+.preview-area {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Учебный постер */
+.poster {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 3/4;
+    background-color: var(--brand-secondary);
+    color: var(--brand-text);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.poster::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 15px;
+    background: var(--brand-primary);
+}
+
+.poster h1 {
+    font-family: var(--brand-font);
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.poster p {
+    font-family: var(--brand-font);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 80%;
+}
+
+/* Карточка соцсети */
+.social-card {
+    width: 350px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+.social-image {
+    height: 200px;
+    background-color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-secondary);
+    font-size: 3rem;
+}
+
+.social-content {
+    padding: 20px;
+}
+
+.social-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--brand-text);
+    margin-right: 10px;
+}
+
+.social-name {
+    font-family: var(--brand-font);
+    font-weight: bold;
+    color: var(--brand-text);
+}
+
+.social-caption {
+    font-family: var(--brand-font);
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.social-btn {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: var(--brand-primary);
+    color: var(--brand-secondary);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-family: var(--brand-font);
+}
+
+/* --- Стили для печати (PDF) --- */
+@media print {
+    body {
+        background: white;
+        display: block;
+    }
+
+    header, .controls, .btn-print {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .preview-area {
+        display: block;
+    }
+
+    /* Разрыв страницы между постером и карточкой */
+    .poster {
+        page-break-after: always;
+        margin: 0 auto 50px auto;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .social-card {
+        margin: 0 auto;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    /* Принудительная печать фоновых цветов */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
