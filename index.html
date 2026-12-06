@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор Брендбука</title>
+    
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Brand Identity Builder</h1>
+        <p>Создайте визуальный стиль вашего бренда за пару минут</p>
+    </header>
+
+    <div class="container">
+        <!-- Панель управления -->
+        <aside class="controls">
+            <h3>Настройки бренда</h3>
+            <br>
+            
+            <div class="control-group">
+                <label>Название бренда</label>
+                <input type="text" id="inputName" value="ТОЧКА" placeholder="Введите название">
+            </div>
+
+            <div class="control-group">
+                <label>Слоган</label>
+                <textarea id="inputSlogan" rows="2" placeholder="Ваш слоган">Время для себя</textarea>
+            </div>
+
+            <div class="control-group">
+                <label>Цветовая палитра</label>
+                <div class="color-picker-wrapper">
+                    <div>
+                        <small>Основной</small><br>
+                        <input type="color" id="inputColorPrimary" value="#D9534F">
+                    </div>
+                    <div>
+                        <small>Фон</small><br>
+                        <input type="color" id="inputColorSecondary" value="#F9F9F9">
+                    </div>
+                    <div>
+                        <small>Текст</small><br>
+                        <input type="color" id="inputColorText" value="#333333">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Шрифт</label>
+                <select id="inputFont">
+                    <option value="'Montserrat', sans-serif">Montserrat (Современный)</option>
+                    <option value="'Playfair Display', serif">Playfair Display (Элегантный)</option>
+                    <option value="'Roboto', sans-serif">Roboto (Нейтральный)</option>
+                </select>
+            </div>
+
+            <button class="btn-print" id="btnPrint">🖨️ Сохранить брендбук (PDF)</button>
+        </aside>
+
+        <!-- Область просмотра -->
+        <main class="preview-area">
+            
+            <!-- Элемент 1: Постер -->
+            <div class="poster" id="posterElement">
+                <h1 id="displayTitle">ТОЧКА</h1>
+                <p id="displaySlogan">Время для себя</p>
+            </div>
+
+            <!-- Элемент 2: Карточка соцсети -->
+            <div class="social-card">
+                <div class="social-image">
+                    <span style="font-size: 3rem;">☕</span>
+                </div>
+                <div class="social-content">
+                    <div class="social-header">
+                        <div class="avatar"></div>
+                        <div class="social-name" id="cardTitle">ТОЧКА</div>
+                    </div>
+                    <div class="social-caption">
+                        Новый взгляд на привычные вещи. Попробуйте наш фирменный стиль уже сегодня.
+                    </div>
+                    <div class="social-btn">Подробнее</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Подключение скрипта -->
+    <script src="script.js"></script>
+</body>
+</html>
